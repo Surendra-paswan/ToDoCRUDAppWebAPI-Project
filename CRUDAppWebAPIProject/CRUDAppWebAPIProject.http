@@ -1,0 +1,6 @@
+@CRUDAppWebAPIProject_HostAddress = http://localhost:5160
+
+GET {{CRUDAppWebAPIProject_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

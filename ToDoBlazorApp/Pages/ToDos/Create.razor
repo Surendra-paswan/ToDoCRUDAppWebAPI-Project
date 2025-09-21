@@ -1,0 +1,62 @@
+﻿@page "/ToDo/Create"
+@using ToDoBlazorApp.Models
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<div class="container mt-4">
+    <h2>Create New To-Do</h2>
+
+    <EditForm Model="newToDo" OnValidSubmit="HandleValidSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <InputText id="title" class="form-control" @bind-Value="newToDo.Title" />
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <InputTextArea id="description" class="form-control" @bind-Value="newToDo.Description" />
+        </div>
+
+        <div class="mb-3 form-check">
+            <InputCheckbox id="isCompleted" class="form-check-input" @bind-Value="newToDo.IsCompleted" />
+            <label for="isCompleted" class="form-check-label">Is Completed</label>
+        </div>
+
+        <div class="mb-3">
+            <label for="dueDate" class="form-label">Due Date</label>
+            <InputDate id="dueDate" class="form-control" @bind-Value="newToDo.DueDate" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a href="/ToDo" class="btn btn-secondary ms-2">Cancel</a>
+    </EditForm>
+</div>
+
+@code {
+    private ToDo newToDo = new ToDo(); // initialize model
+
+    private async Task HandleValidSubmit()
+    {
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/ToDoAPI", newToDo); //  send to API
+
+            if (response.IsSuccessStatusCode)
+            {
+                // redirect back to list page
+                Navigation.NavigateTo("/ToDo");
+            }
+            else
+            {
+                Console.Error.WriteLine($"Failed to create ToDo. Status: {response.StatusCode}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
+    }
+}

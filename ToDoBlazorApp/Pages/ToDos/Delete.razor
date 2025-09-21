@@ -1,0 +1,34 @@
+﻿@page "/ToDo/Delete/{id:int}"
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<h1 class="mb-3">Delete To-Do</h1>
+<p>Are you sure you want to delete this To-Do with ID @id?</p>
+<button class="btn btn-danger" @onclick="DeleteToDo">Delete</button>
+<a class="btn btn-secondary" href="/ToDo">Cancel</a>
+
+@code {
+    [Parameter] public int id { get; set; }
+
+    private async Task DeleteToDo()
+    {
+        try
+        {
+            var response = await Http.DeleteAsync($"https://localhost:7179/api/ToDoAPI/{id}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                // Redirect back to list
+                Navigation.NavigateTo("/ToDo");
+            }
+            else
+            {
+                Console.Error.WriteLine($"Failed to delete ToDo {id}. Status: {response.StatusCode}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error deleting ToDo {id}: {ex.Message}");
+        }
+    }
+}

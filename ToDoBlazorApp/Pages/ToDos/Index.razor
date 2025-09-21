@@ -1,0 +1,57 @@
+﻿@page "/ToDo"
+@using ToDoBlazorApp.Models
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<h1>List of To-Do</h1>
+
+<a class="btn btn-primary mb-3" href="/ToDo/Create">New To-Do</a>
+<h3>Index</h3>
+
+@if (todos == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Is Completed</th>
+                <th>Due Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var todo in todos)
+            {
+                <tr>
+                    <td>@todo.Id</td>
+                    <td>@todo.Title</td>
+                    <td>@todo.Description</td>
+                    <td>@(todo.IsCompleted ? "Yes" : "No")</td>
+                    <td>@(todo.DueDate?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+                    <td style="white-space:nowrap">
+                        <a class="btn btn-primary btn-sm" href="/ToDo/Edit/@todo.Id">Edit</a>
+                        <a class="btn btn-primary btn-sm" href="/ToDo/Details/@todo.Id">Details</a>
+                        <a class="btn btn-danger btn-sm" href="/ToDo/Delete/@todo.Id">Delete</a>
+
+
+                    </td>
+                </tr>
+             }
+        </tbody>
+     </table>
+}
+
+@code {
+    private List<ToDo>? todos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        todos = await Http.GetFromJsonAsync<List<ToDo>>("https://localhost:7179/api/ToDoAPI");
+    }
+
+}

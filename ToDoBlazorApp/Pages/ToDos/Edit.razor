@@ -1,0 +1,80 @@
+﻿@page "/ToDo/Edit/{Id:int}"
+@using ToDoBlazorApp.Models
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h2>Edit To-Do</h2>
+        @if (toDo == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else
+        {
+            <EditForm Model="toDo" OnValidSubmit="HandleValidSubmit">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <InputText id="title" class="form-control" @bind-Value="toDo.Title" />
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <InputTextArea id="description" class="form-control" @bind-Value="toDo.Description" />
+                </div>
+                <div class="mb-3 form-check">
+                    <InputCheckbox id="isCompleted" class="form-check-input" @bind-Value="toDo.IsCompleted" />
+                    <label for="isCompleted" class="form-check-label">Is Completed</label>
+                </div>
+                <div class="mb-3">
+                    <label for="dueDate" class="form-label">Due Date</label>
+                    <InputDate id="dueDate" class="form-control" @bind-Value="toDo.DueDate" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="/ToDo" class="btn btn-secondary ms-2">Cancel</a>
+            </EditForm>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private ToDo? toDo;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            toDo = await Http.GetFromJsonAsync<ToDo>($"api/ToDoAPI/{Id}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error fetching ToDo: {ex.Message}");
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        if (toDo == null) return;
+
+        try
+        {
+            var response = await Http.PutAsJsonAsync($"api/ToDoAPI/{Id}", toDo);
+            if (response.IsSuccessStatusCode)
+            {
+                Navigation.NavigateTo("/ToDo");
+            }
+            else
+            {
+                Console.Error.WriteLine($"Failed to update ToDo. Status: {response.StatusCode}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error updating ToDo: {ex.Message}");
+        }
+    }
+}

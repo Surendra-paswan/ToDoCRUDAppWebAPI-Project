@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CRUDAppWebAPIProject", "CRUDAppWebAPIProject\CRUDAppWebAPIProject.csproj", "{2E841C60-DDCC-4FCA-B935-6ED9C6C09157}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDoBlazorApp", "ToDoBlazorApp\ToDoBlazorApp.csproj", "{D60303FF-C142-41D0-8AA2-2ACBA119A219}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2E841C60-DDCC-4FCA-B935-6ED9C6C09157}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E841C60-DDCC-4FCA-B935-6ED9C6C09157}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E841C60-DDCC-4FCA-B935-6ED9C6C09157}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E841C60-DDCC-4FCA-B935-6ED9C6C09157}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D60303FF-C142-41D0-8AA2-2ACBA119A219}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D60303FF-C142-41D0-8AA2-2ACBA119A219}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D60303FF-C142-41D0-8AA2-2ACBA119A219}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D60303FF-C142-41D0-8AA2-2ACBA119A219}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E7B914EE-D2DD-4A87-977E-340DB20FA6C7}
+	EndGlobalSection
+EndGlobal
